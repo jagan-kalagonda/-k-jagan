@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Event Registration</h2>
+  <form id="registrationForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+
+    <label for="event">Select Event</label>
+    <select id="event" name="event" required>
+      <option value="">-- Choose an event --</option>
+      <option value="Workshop">Workshop</option>
+      <option value="Seminar">Seminar</option>
+      <option value="Networking">Networking</option>
+    </select>
+
+    <button type="submit">Register</button>
+    <div class="message" id="message"></div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('registrationForm');
+  const message = document.getElementById('message');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const selectedEvent = form.event.value;
+
+    // Basic validation
+    if (!name || !email || !phone || !selectedEvent) {
+      message.style.color = 'red';
+      message.textContent = 'Please fill out all fields!';
+      return;
+    }
+
+    // Validate phone number
+    const phonePattern = /^[0-9]{10}$/;
+    if (!phonePattern.test(phone)) {
+      message.style.color = 'red';
+      message.textContent = 'Phone number must be 10 digits!';
+      return;
+    }
+
+    // Success message
+    message.style.color = 'green';
+    message.textContent = `Thank you, ${name}! You are registered for the ${selectedEvent}.`;
+
+    form.reset(); // Clear form
+  });
+</script>
+
+</body>
+</html>
